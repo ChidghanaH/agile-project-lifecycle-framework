@@ -1,0 +1,23 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit tests
+        run: python -m unittest discover -s automation/tests -v
+      - name: Smoke-test the scripts on the sample data
+        run: |
+          python automation/velocity_report.py examples/sample-sprints.csv --backlog 100
+          python automation/risk_register.py examples/sample-risk-register.csv --today 2026-01-01 --strict
