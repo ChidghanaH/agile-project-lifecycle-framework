@@ -1,99 +1,77 @@
 # Agile Project Lifecycle Framework
 
-> **Roles targeted:** Project Manager | Scrum Master | Business Analyst
+[![tests](https://github.com/ChidghanaH/agile-project-lifecycle-framework/actions/workflows/tests.yml/badge.svg)](https://github.com/ChidghanaH/agile-project-lifecycle-framework/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![Status](https://img.shields.io/badge/Status-Active-success.svg)](https://github.com/ChidghanaH/agile-project-lifecycle-framework)
+A small, practical toolkit of **templates, worked examples and two scripts** for running Scrum and Kanban projects and managing risks and stakeholders. Built as a learning and portfolio project; templates follow the **Scrum Guide 2020**.
 
----
+## The problem
 
-## Business Problem
+New teams adopting Agile often lack ready-to-use templates, a shared Definition of Done, a clear view of who decides what, and a simple way to forecast delivery or keep risks from going stale. This repo gives them starting points they can copy and adapt.
 
-Teams adopting Agile often struggle with inconsistent processes, missing templates, and unclear role definitions. This framework provides a complete, ready-to-use Agile implementation toolkit that covers Scrum, Kanban, and hybrid approaches — enabling teams to start delivering faster and with more discipline.
+## What's inside
 
----
-
-## What I Built
-
-A comprehensive, enterprise-ready Agile project management framework with templates, workflows, and automation tools that teams can adopt immediately.
-
-| Component | Description |
+| Area | Contents |
 |---|---|
-| Scrum Framework | Sprint planning templates, daily standup guides, retrospective formats, velocity tracking |
-| Kanban System | WIP limit configurations, flow metrics dashboards, cycle time analysis |
-| Risk Assessment Matrix | Probability-impact templates with mitigation workflow |
-| Stakeholder Management | RACI matrix, communication plans, escalation procedures |
-| Definition of Done | Configurable DoD checklists per project type |
-| Automated Workflow Tracking | Status automation, burn-down charts, sprint velocity reports |
-| Retrospective Templates | Action-oriented retro formats (4Ls, Start/Stop/Continue, Mad/Sad/Glad) |
+| **Scrum** (`scrum/`) | [Sprint planning](scrum/sprint-planning.md) (Why / What / How), [Definition of Done](scrum/definition-of-done.md) (3 profiles + Definition of Ready), [retrospectives](scrum/retrospective.md) (Start/Stop/Continue, Mad/Sad/Glad, 4Ls) |
+| **Kanban** (`kanban/`) | [WIP limits and flow metrics guide](kanban/wip-limits-guide.md): lead time, cycle time, throughput, Little's Law, Scrumban |
+| **Risk management** (`risk-management/`) | [Scoring guide](risk-management/README.md) (probability × impact, 1–5) and a [blank register](risk-management/risk-register-template.csv) |
+| **Stakeholders** (`stakeholder-management/`) | [Power/interest grid, RACI rules, communication plan, escalation path](stakeholder-management/README.md) |
+| **Automation** (`automation/`) | `velocity_report.py` (velocity stats + delivery forecast) and `risk_register.py` (scores risks, flags overdue reviews). Standard library only; unit-tested |
+| **Examples** (`examples/`) | Filled-in [sprint planning](examples/sprint-planning-example.md), [retrospective](examples/retrospective-example.md), [RACI](examples/raci-example.md), plus sample CSV data |
 
----
+> The examples use a **fictional** clinic-booking project. All names and numbers are illustrative, not real project data.
 
-## Key Outcomes & Business Impact
+## Quick start
 
-- Reduces Agile onboarding time for new teams from **weeks to days** with ready-to-use templates
-- Sprint velocity tracking identifies team capacity trends — improves planning accuracy by **30%**
-- Risk matrix with automated escalation ensures no risk goes unaddressed past its review date
-- Stakeholder communication templates reduce misalignment and re-work by **20%**
-- Applicable to software, product, consulting, and operations project contexts
-
----
-
-## Framework Structure
-
-```
-agile-project-lifecycle-framework/
-├── scrum/
-│   ├── sprint_planning/         # Planning templates and capacity worksheets
-│   ├── daily_standup/           # Standup formats and blocker trackers
-│   ├── sprint_review/           # Demo and acceptance criteria templates
-│   └── retrospective/           # Retrospective formats and action tracking
-├── kanban/
-│   ├── board_config/            # WIP limits and column definitions
-│   └── flow_metrics/            # Cycle time, lead time, throughput dashboards
-├── risk_management/
-│   ├── risk_register/           # Risk assessment and mitigation templates
-│   └── escalation_workflow/     # Automated escalation triggers
-├── stakeholder_management/
-│   ├── raci_matrix/             # RACI templates by project type
-│   └── communication_plans/     # Stakeholder comms schedules
-├── automation/                  # Workflow automation scripts
-├── reports/                     # Sprint and velocity reports
-└── README.md
-```
-
----
-
-## How to Use
+Requires Python 3.9+. No packages to install.
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/ChidghanaH/agile-project-lifecycle-framework.git
 cd agile-project-lifecycle-framework
 
-# 2. Choose your methodology
-# For Scrum teams: start in /scrum/sprint_planning
-# For Kanban teams: start in /kanban/board_config
-# For hybrid teams: combine both
+# Velocity report and forecast for a 100-point backlog
+python automation/velocity_report.py examples/sample-sprints.csv --backlog 100
 
-# 3. Run automation scripts (optional)
-pip install -r requirements.txt
-python automation/setup_project.py
+# Score risks and flag overdue reviews (exit code 1 with --strict if any are overdue)
+python automation/risk_register.py examples/sample-risk-register.csv --strict
+
+# Run the tests
+python -m unittest discover -s automation/tests -v
 ```
 
----
+Sample output of the velocity report (last 3 Sprints):
 
-## Skills Demonstrated
+```
+Average velocity: 25.7   (low 24, high 27)
+Forecast for a backlog of 100 points:
+  optimistic (high)    4 Sprint(s)
+  likely (average)     4 Sprint(s)
+  cautious (low)       5 Sprint(s)
+```
 
-- Deep Agile methodology knowledge: Scrum, Kanban, Scrumban, hybrid approaches
-- Process design and workflow automation for PM efficiency
-- Risk management frameworks used in real PMO environments
-- Stakeholder engagement planning aligned with PMBOK and Agile principles
-- Business Analysis: requirements gathering, RACI, communication planning
+## How to use it
 
----
+- **Scrum team:** start with `scrum/sprint-planning.md`, agree a Definition of Done, then use the retrospective formats.
+- **Kanban team:** read `kanban/wip-limits-guide.md` and set limits from your real workflow.
+- **Any team:** keep a risk register as a CSV, run the checker before each Sprint Review, and agree a RACI for the main decisions.
+
+## Limitations (honest notes)
+
+- Templates are **starting points**. Adapt them; do not adopt them wholesale.
+- The forecast is a rough planning aid from recent history. With fewer than 3 Sprints it is very uncertain.
+- The risk script **reports** overdue reviews; it does not send notifications.
+- This is a personal project. It has not been measured in a live team, so there are no claimed performance improvements.
+
+## Roadmap
+
+- Kanban cycle-time script (from created/started/done dates)
+- Burn-down chart output
+- Sprint Review template and example
+
+See [CHANGELOG.md](CHANGELOG.md) for version history.
 
 ## Author
 
-**Chidghana Hemantharaju** — MSc Business Analytics | Munich, Germany
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue)](https://www.linkedin.com/in/chidghana-hemantharaju/)
+**Chidghana Hemantharaju**, MSc Business Analytics, Munich, Germany
+[LinkedIn](https://www.linkedin.com/in/chidghana-hemantharaju/)

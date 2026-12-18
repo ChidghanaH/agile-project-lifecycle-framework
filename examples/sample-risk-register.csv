@@ -1,0 +1,6 @@
+id,description,probability,impact,owner,mitigation,status,review_date
+R1,Payment provider API changes without notice,3,5,Priya,Pin API version; weekly contract test,open,2026-05-01
+R2,Only one developer knows the reporting module,4,3,Marco,Pair on next 2 stories; document module,open,2026-06-15
+R3,Key stakeholder unavailable during Sprint Review,2,2,Anna,Book reviews 4 weeks ahead; name a delegate,open,2026-06-30
+R4,Test environment unstable,3,3,Marco,Request dedicated environment,closed,2026-04-10
+R5,Scope growth from late requirements,4,4,Priya,Change requests go through Product Owner,open,2026-05-20
